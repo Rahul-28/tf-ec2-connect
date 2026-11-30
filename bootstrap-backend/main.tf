@@ -6,7 +6,7 @@ resource "aws_s3_bucket" "state_storage" {
   }
 }
 
-resource "terraform_state_storage" "bucket_versioning" {
+resource "aws_s3_bucket_versioning" "bucket_versioning" {
   bucket = aws_s3_bucket.state_storage.id
   versioning_configuration {
     status = "Enabled"
