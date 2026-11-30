@@ -1,7 +1,7 @@
 resource "aws_s3_bucket" "state_storage" {
-  bucket = "terraform_state_storage"
+  bucket = "terraform-state-storage"
   tags = {
-    Name = "terraform_state_storage"
+    Name = "terraform-state-storage"
     env  = "Dev"
   }
 }
