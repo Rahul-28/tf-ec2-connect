@@ -19,10 +19,28 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4
 
+      - name: navigate to bootstrap-backend
+        run: cd bootstrap-backend
+
+      - name: Initialize s3 for backend 
+        id: init_s3
+        run: terraform init -backend=false
+
+      - name: Run terraform Validate
+        id: validate_s3
+        run: terraform validate
+              
+      - name: Run Terraform fmt
+        id: fmt_s3
+        run: terraform fmt -check -recursive
+
+      - name: navigate outside bootstrap-backend
+        run: cd ..
+        
       - name: Run Terraform Init without backend
         id: init_backend_false
         run: terraform init -input=false -backend=false
-
+        
       - name: Run terraform Validate
         id: validate
         run: terraform validate
@@ -31,7 +49,7 @@ jobs:
         id: fmt
         run: terraform fmt -check -recursive
 
-      # Todo: add aws creds for terraform to
+      # Todo: add aws creds for terraform to run the below jobs
       # - name: Run Terraform Init
       #   id: init
       #   run: terraform init -input=false -backend=false
