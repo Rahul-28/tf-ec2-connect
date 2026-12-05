@@ -20,10 +20,10 @@ resource "aws_iam_role" "profile_role" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Sid       = "StsAssumeRole"
-      Action    = "sts:AssumeRole"
-      Effect    = "Allow"
-      Principal = { 
+      Sid    = "StsAssumeRole"
+      Action = "sts:AssumeRole"
+      Effect = "Allow"
+      Principal = {
         Service = "ec2.amazonaws.com"
       }
     }]
@@ -43,8 +43,8 @@ resource "aws_iam_role_policy" "profile_role_policy" {
         Action   = "iam:PassRole"
         Resource = aws_iam_role.profile_role.arn
         Condition = {
-          StringEquals = { 
-            "iam:PassedToService" = "ec2.amazonaws.com" 
+          StringEquals = {
+            "iam:PassedToService" = "ec2.amazonaws.com"
           }
         }
       },
@@ -96,8 +96,8 @@ resource "aws_instance" "ec2_instances" {
   instance_type               = "t3.micro"
   key_name                    = aws_key_pair.key_pair.key_name
   iam_instance_profile        = aws_iam_instance_profile.assume_profile.name
-  vpc_security_group_ids      = [aws_security_group.sg_ssh.id] 
-  associate_public_ip_address = true                           
+  vpc_security_group_ids      = [aws_security_group.sg_ssh.id]
+  associate_public_ip_address = true
 
   tags = {
     Name        = "HelloWorld"
