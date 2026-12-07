@@ -54,18 +54,18 @@ aws sts get-caller-identity
 
 ## Configure the remote backend
 
-The bootstrap configuration creates an S3 bucket named `terraform-state-storage` in `ap-southeast-2`. Terraform state is stored under `prod/network/terraform.tfstate`, and S3 native state locking is enabled.
+The bootstrap configuration creates an S3 bucket named `terraform-state-storage-rxhul` in `ap-southeast-2`. Terraform state is stored under `prod/network/terraform.tfstate`, and S3 native state locking is enabled.
 
 There is currently a name mismatch between the backend and bootstrap configurations:
 
-- `bootstrap-backend/main.tf` creates `terraform-state-storage`
+- `bootstrap-backend/main.tf` creates `terraform-state-storage-rxhul`
 - `terraform.tf` specifies `terraform_state_storage`
 
 S3 bucket names cannot contain underscores. Update the `bucket` value in `terraform.tf` to match the bootstrapped bucket name before initializing:
 
 ```hcl
 backend "s3" {
-  bucket       = "terraform-state-storage"
+  bucket       = "terraform-state-storage-rxhul"
   key          = "prod/network/terraform.tfstate"
   encrypt      = true
   region       = "ap-southeast-2"
@@ -87,7 +87,7 @@ terraform apply
 Confirm that the bucket was created:
 
 ```bash
-aws s3api head-bucket --bucket terraform-state-storage
+aws s3api head-bucket --bucket terraform-state-storage-rxhul
 ```
 
 ### 2. Initialize the root configuration
