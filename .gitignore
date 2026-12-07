@@ -3,6 +3,7 @@
 
 # lock files
 .terraform.lock.*
+./bootstrap-backend/.terraform.lock.hcl
 
 # .tfstate files
 *.tfstate
