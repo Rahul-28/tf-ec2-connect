@@ -4,7 +4,7 @@ This project uses Terraform to provision an SSH-accessible Amazon Linux EC2 inst
 
 ## What gets created
 
-The root configuration provisions the following resources in `us-east-1`:
+The root configuration provisions the following resources in `ap-southeast-2`:
 
 - A 4096-bit RSA private key
 - An AWS EC2 key pair named `EC2-Key`
@@ -54,7 +54,7 @@ aws sts get-caller-identity
 
 ## Configure the remote backend
 
-The bootstrap configuration creates an S3 bucket named `terraform-state-storage` in `us-east-1`. Terraform state is stored under `prod/network/terraform.tfstate`, and S3 native state locking is enabled.
+The bootstrap configuration creates an S3 bucket named `terraform-state-storage` in `ap-southeast-2`. Terraform state is stored under `prod/network/terraform.tfstate`, and S3 native state locking is enabled.
 
 There is currently a name mismatch between the backend and bootstrap configurations:
 
@@ -68,7 +68,7 @@ backend "s3" {
   bucket       = "terraform-state-storage"
   key          = "prod/network/terraform.tfstate"
   encrypt      = true
-  region       = "us-east-1"
+  region       = "ap-southeast-2"
   use_lockfile = true
 }
 ```
@@ -125,7 +125,7 @@ ssh -i ./aws_pvt_key.pem ec2-user@<public-ip>
 - The security group allows SSH from `0.0.0.0/0`. Restrict `aws_vpc_security_group_ingress_rule` to your public IP or corporate CIDR before production use.
 - `aws_pvt_key.pem` is generated locally with permission `0400`. Do not commit it or share it.
 - The IAM instance profile allows EC2 describe/search/get operations and IAM pass-role access. Review these permissions before using the instance in another environment.
-- An AWS EC2 key pair is regional. Use the `us-east-1` provider setting consistently.
+- An AWS EC2 key pair is regional. Use the `ap-southeast-2` provider setting consistently.
 - Public EC2 access should be used only for development or test environments unless additional network controls are in place.
 
 ## CI

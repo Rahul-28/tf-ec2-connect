@@ -3,7 +3,7 @@ terraform {
     bucket       = "terraform-state-storage"
     key          = "prod/network/terraform.tfstate"
     encrypt      = true
-    region       = "us-east-1"
+    region       = "ap-southeast-2"
     use_lockfile = true
   }
 
@@ -16,5 +16,5 @@ terraform {
 }
 
 provider "aws" {
-  region = "us-east-1"
+  region = "ap-southeast-2"
 }
