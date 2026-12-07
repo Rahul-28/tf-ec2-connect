@@ -1,7 +1,8 @@
 resource "aws_s3_bucket" "state_storage" {
-  bucket = "terraform-state-storage"
+  bucket = "terraform-state-storage-rxhul"
+  force_destroy = true
   tags = {
-    Name = "terraform-state-storage"
+    Name = "terraform-state-storage-rxhul"
     env  = "Dev"
   }
 }

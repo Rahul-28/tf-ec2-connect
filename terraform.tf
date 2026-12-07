@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket       = "terraform-state-storage"
+    bucket       = "terraform-state-storage-rxhul"
     key          = "prod/network/terraform.tfstate"
     encrypt      = true
     region       = "ap-southeast-2"
